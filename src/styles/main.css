@@ -9,7 +9,7 @@
 }
 body, html {
   height: 100%;
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   margin: 0;
   background: var(--paper);
   color: var(--dusty);
@@ -163,7 +163,7 @@ body, html {
   gap: 2rem;
 }
 .hi-heading {
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   font-size: clamp(4.2rem, 14vw, 12rem);
   font-weight: 800;
   letter-spacing: -4px;
@@ -177,7 +177,7 @@ body, html {
     0 2px 12px #2b2b2b;
 }
 .im-heading {
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   font-size: clamp(4.2rem, 14vw, 12rem);
   font-weight: 800;
   letter-spacing: -4px;
@@ -211,7 +211,7 @@ body, html {
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease;
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 .cta-button.primary {
   background: var(--lavender);
@@ -254,8 +254,9 @@ body, html {
   width: 100vw;
   box-sizing: border-box;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   padding: 6rem 7vw;
   background: linear-gradient(120deg, #ffffff 60%, #b3b3b3 100%);
   opacity: 0;
@@ -274,6 +275,15 @@ body, html {
   transform: translateX(0);
   /* keep animation for browsers that prefer it */
   animation: slideInFromRight 0.85s cubic-bezier(.2,.9,.2,1) both;
+}
+
+.about-main-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
 }
 
 .about-photo {
@@ -410,10 +420,11 @@ html.show-contact, body.show-contact {
 
 .about-content h1 {
   font-size: clamp(3rem, 6.2vw, 5rem);
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   color: var(--lavender);
   margin: 0 0 1.2rem 0;
   font-weight: 800;
+  letter-spacing: -0.5px;
 }
 .bio {
   margin-bottom: 3rem;
@@ -422,8 +433,9 @@ html.show-contact, body.show-contact {
   color: var(--dusty);
   font-size: 1.18rem;
   margin-bottom: 1.2rem;
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   line-height: 1.6;
+  text-align: justify;
 }
 .timeline {
   margin: 2rem 0;
@@ -485,6 +497,7 @@ html.show-contact, body.show-contact {
   color: var(--overcast);
   line-height: 1.6;
   margin: 0 0 0.8rem 0;
+  text-align: justify;
 }
 
 /* active timeline item: full opacity and dark color */
@@ -530,6 +543,80 @@ html.show-contact, body.show-contact {
 .contact-links ul li a:hover {
   color: var(--dusty);
 }
+
+/* About Footer */
+.about-footer {
+  background: linear-gradient(135deg, #2b2b2b 0%, #3d3d3d 100%);
+  color: white;
+  padding: 3rem 7vw;
+  margin-top: auto;
+  border-top: 2px solid var(--lavender);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  box-sizing: border-box;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.footer-section h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--lavender);
+  margin: 0 0 1rem 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.footer-section p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 0.8rem 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.footer-section ul li a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+  padding-left: 0;
+  display: inline-block;
+}
+
+.footer-section ul li a:hover {
+  color: var(--lavender);
+  padding-left: 0.5rem;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+}
+
 .work-section {
   min-height: auto;
   background: linear-gradient(120deg, var(--overcast) 0%, var(--paper) 100%);
@@ -578,7 +665,7 @@ html.show-contact, body.show-contact {
 .project-image img { width: 100%; height: 180px; object-fit: cover; display: block; }
 .project-body { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
 .project-body h3 { margin: 0; color: var(--dusty); }
-.project-description { color: var(--dusty); margin: 0; }
+.project-description { color: var(--dusty); margin: 0; text-align: justify; }
 .project-tags { margin-top: 0.6rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .project-link { margin-top: auto; color: var(--lavender); text-decoration: none; font-weight: 700; }
 
@@ -648,6 +735,7 @@ html.show-contact, body.show-contact {
   line-height: 1.6;
   margin-bottom: 1.5rem;
   flex-grow: 1;
+  text-align: justify;
 }
 .project-tags {
   display: flex;
@@ -850,6 +938,7 @@ html.show-contact, body.show-contact {
   padding-left: 1.8rem;
   position: relative;
   line-height: 1.6;
+  text-align: justify;
 }
 
 .competencies-list li:before {
@@ -873,6 +962,8 @@ html.show-contact, body.show-contact {
   .skill-card { padding: 1.2rem; }
   .skill-icon { font-size: 2.5rem; }
   .skills-summary { padding: 1.8rem; }
+  .about-footer { padding: 2rem 4vw; }
+  .footer-content { gap: 1.5rem; }
 }
 
 @media (max-width: 520px) {
@@ -888,6 +979,10 @@ html.show-contact, body.show-contact {
   .skills-summary { padding: 1.2rem; }
   .skills-summary h2 { font-size: 1.2rem; margin-bottom: 1rem; }
   .competencies-list li { font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .about-footer { padding: 1.5rem 3vw; margin-top: 2rem; }
+  .footer-content { grid-template-columns: 1fr; gap: 1rem; }
+  .footer-section h4 { font-size: 1rem; }
+  .footer-section p, .footer-section ul li a { font-size: 0.85rem; }
 }
 
 .contact-section {
@@ -913,6 +1008,7 @@ html.show-contact, body.show-contact {
   margin-bottom: 2rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.95);
+  text-align: justify;
 }
 .contact-methods {
   display: grid;

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import frontPhoto from '../assets/FRONT.jpeg';
 
 const Home: React.FC = () => {
   const touchStartY = useRef<number | null>(null);
@@ -83,7 +84,7 @@ const Home: React.FC = () => {
         {/* Profile Photo Section */}
         <div className="profile-photo-container">
           <img 
-            src="src/assets/IMG_20240317_191015_134.jpg" 
+            src={frontPhoto} 
             alt="Varsha's profile photo" 
             className="profile-photo"
             onError={(e) => {

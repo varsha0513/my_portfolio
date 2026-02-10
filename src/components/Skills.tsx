@@ -22,8 +22,6 @@ const skills: Skill[] = [
 ];
 
 const Skills: React.FC = () => {
-  const categories = ['Language', 'Framework', 'Frontend', 'Tools', 'Specialization'];
-  
   return (
     <section className="skills-section" id="skills" aria-label="Skills">
       <div className="skills-container">
