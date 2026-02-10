@@ -300,12 +300,14 @@ body, html {
 
 /* When root has .show-<page> we treat that page as a full-page slide that pushes over Home */
 .show-about,
+.show-skills,
 .show-work,
 .show-contact {
   overflow: hidden;
 }
 
 .show-about .home,
+.show-skills .home,
 .show-work .home,
 .show-contact .home {
   /* push home to the left while the selected section comes in */
@@ -314,6 +316,7 @@ body, html {
 }
 
 .show-about .about-section,
+.show-skills .skills-section,
 .show-work .work-section,
 .show-contact .contact-section {
   transform: translateX(0) !important;
@@ -389,6 +392,7 @@ body, html {
 
 /* Allow the active section to scroll internally if content exceeds viewport */
 .show-about .about-section,
+.show-skills .skills-section,
 .show-work .work-section,
 .show-contact .contact-section {
   overflow-y: auto;
@@ -397,6 +401,7 @@ body, html {
 
 /* prevent body vertical scroll while a page is shown */
 html.show-about, body.show-about,
+html.show-skills, body.show-skills,
 html.show-work, body.show-work,
 html.show-contact, body.show-contact {
   overflow: hidden;
@@ -686,6 +691,205 @@ html.show-contact, body.show-contact {
 .more-work a:hover {
   color: var(--dusty);
 }
+
+/* Skills Section */
+.skills-section {
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6rem 7vw;
+  background: linear-gradient(135deg, #ffffff 0%, #f0e6ff 100%);
+  opacity: 0;
+  transform: translateX(100vw);
+  transition:
+    opacity 0.9s cubic-bezier(.4,0,.2,1),
+    transform 0.9s cubic-bezier(.4,0,.2,1);
+  position: relative;
+  z-index: 2;
+  scroll-snap-align: start;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.skills-section.visible {
+  opacity: 1;
+  transform: translateX(0);
+  animation: slideInFromRight 0.85s cubic-bezier(.2,.9,.2,1) both;
+}
+
+.show-skills .skills-section {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: var(--overlay-z);
+  transform: translateX(0) !important;
+  padding: 3rem 7vw !important;
+  box-sizing: border-box;
+}
+
+.skills-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skills-section h1 {
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  color: var(--lavender);
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.skills-subtitle {
+  font-size: 1.1rem;
+  color: var(--overcast);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 500;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.skill-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(43, 43, 43, 0.08);
+  transition: all 0.3s cubic-bezier(.2,.9,.2,1);
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(43, 43, 43, 0.15);
+  border-color: var(--lavender);
+}
+
+.skill-icon {
+  font-size: 3.5rem;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+.skill-card:nth-child(1) .skill-icon { animation-delay: 0s; }
+.skill-card:nth-child(2) .skill-icon { animation-delay: 0.1s; }
+.skill-card:nth-child(3) .skill-icon { animation-delay: 0.2s; }
+.skill-card:nth-child(4) .skill-icon { animation-delay: 0.3s; }
+.skill-card:nth-child(5) .skill-icon { animation-delay: 0.4s; }
+.skill-card:nth-child(6) .skill-icon { animation-delay: 0.5s; }
+.skill-card:nth-child(7) .skill-icon { animation-delay: 0.6s; }
+.skill-card:nth-child(8) .skill-icon { animation-delay: 0.7s; }
+.skill-card:nth-child(9) .skill-icon { animation-delay: 0.8s; }
+.skill-card:nth-child(10) .skill-icon { animation-delay: 0.9s; }
+.skill-card:nth-child(11) .skill-icon { animation-delay: 1s; }
+.skill-card:nth-child(12) .skill-icon { animation-delay: 1.1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.skill-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dusty);
+  margin-bottom: 0.4rem;
+}
+
+.skill-category {
+  font-size: 0.75rem;
+  color: var(--lavender);
+  background: rgba(184, 161, 217, 0.1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.skills-summary {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 6px 20px rgba(43, 43, 43, 0.1);
+  border-left: 5px solid var(--lavender);
+}
+
+.skills-summary h2 {
+  font-size: 1.5rem;
+  color: var(--dusty);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.competencies-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.competencies-list li {
+  color: var(--overcast);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding-left: 1.8rem;
+  position: relative;
+  line-height: 1.6;
+}
+
+.competencies-list li:before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--lavender);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.competencies-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive design for Skills */
+@media (max-width: 900px) {
+  .skills-section { padding: 3rem 4vw; }
+  .show-skills .skills-section { padding: 2.5rem 4vw !important; }
+  .skills-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; }
+  .skill-card { padding: 1.2rem; }
+  .skill-icon { font-size: 2.5rem; }
+  .skills-summary { padding: 1.8rem; }
+}
+
+@media (max-width: 520px) {
+  .skills-section { padding: 2rem 3vw; }
+  .show-skills .skills-section { padding: 1.5rem 3vw !important; }
+  .skills-section h1 { font-size: 2rem; }
+  .skills-subtitle { font-size: 0.95rem; margin-bottom: 2rem; }
+  .skills-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.8rem; }
+  .skill-card { padding: 1rem; }
+  .skill-icon { font-size: 2rem; }
+  .skill-name { font-size: 0.85rem; }
+  .skill-category { font-size: 0.7rem; }
+  .skills-summary { padding: 1.2rem; }
+  .skills-summary h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+  .competencies-list li { font-size: 0.9rem; margin-bottom: 0.8rem; }
+}
+
 .contact-section {
   background: linear-gradient(120deg, var(--paper) 0%, var(--lavender) 100%);
   color: white;
@@ -762,7 +966,7 @@ html.show-contact, body.show-contact {
   color: rgba(255, 255, 255, 0.7);
   margin: 0;
 }
-main, .work-section, .contact-section {
+main, .about-section, .skills-section, .work-section, .contact-section {
   padding: 5vw 10vw;
   scroll-snap-align: start;
 }

@@ -8,7 +8,7 @@ const Home: React.FC = () => {
     // Only trigger Description (about) via scroll/touch when currently on Home
     const isOnHome = () => {
       const root = document.documentElement;
-      return !root.classList.contains('show-about') && !root.classList.contains('show-work') && !root.classList.contains('show-contact');
+      return !root.classList.contains('show-about') && !root.classList.contains('show-skills') && !root.classList.contains('show-work') && !root.classList.contains('show-contact');
     };
 
     const triggerDescription = () => {
@@ -56,10 +56,11 @@ const Home: React.FC = () => {
     window.addEventListener('keydown', onKeyDown);
 
     // expose programmatic navigation for Navbar / other components
-    (window as any).navigateTo = (view: 'home' | 'about' | 'work' | 'contact') => {
+    (window as any).navigateTo = (view: 'home' | 'about' | 'skills' | 'work' | 'contact') => {
       const root = document.documentElement;
-      root.classList.remove('show-about', 'show-work', 'show-contact');
+      root.classList.remove('show-about', 'show-skills', 'show-work', 'show-contact');
       if (view === 'about') root.classList.add('show-about');
+      if (view === 'skills') root.classList.add('show-skills');
       if (view === 'work') root.classList.add('show-work');
       if (view === 'contact') root.classList.add('show-contact');
       // reset triggered flag when going back to home
