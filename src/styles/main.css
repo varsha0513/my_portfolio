@@ -96,6 +96,67 @@ body, html {
   box-shadow: 0 16px 56px #2b2b2b10 inset;
   animation: fadeIn 1.1s cubic-bezier(.4,0,.2,1);
 }
+
+/* Profile Photo Styling */
+.profile-photo-container {
+  width: clamp(220px, 25vw, 320px);
+  height: clamp(220px, 25vw, 320px);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 
+    0 12px 40px rgba(43, 43, 43, 0.35),
+    0 0 0 10px rgba(255, 255, 255, 0.7),
+    inset 0 0 30px rgba(0, 0, 0, 0.15);
+  animation: slideInDown 1.2s cubic-bezier(.4,0,.2,1) 0.2s backwards;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #999;
+}
+
+.profile-photo-container::before {
+  content: '📷';
+  position: absolute;
+  font-size: 4rem;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.profile-photo-container:hover {
+  transform: translateY(-12px);
+  box-shadow: 
+    0 16px 48px rgba(43, 43, 43, 0.45),
+    0 0 0 10px rgba(255, 255, 255, 0.8),
+    inset 0 0 36px rgba(0, 0, 0, 0.2);
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.profile-photo-container:hover .profile-photo {
+  transform: scale(1.08);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -193,8 +254,8 @@ body, html {
   width: 100vw;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  align-items: flex-start;
+  justify-content: center;
   padding: 6rem 7vw;
   background: linear-gradient(120deg, #ffffff 60%, #b3b3b3 100%);
   opacity: 0;
@@ -205,25 +266,7 @@ body, html {
   position: relative;
   z-index: 2;
   scroll-snap-align: start;
-}
-.about-section {
-  min-height: 100vh;
-  width: 100vw;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 6rem 7vw;
-  background: linear-gradient(120deg, #ffffff 60%, #b3b3b3 100%);
-  opacity: 0;
-  /* start off-screen to the right */
-  transform: translateX(100vw);
-  transition:
-    opacity 0.9s cubic-bezier(.4,0,.2,1),
-    transform 0.9s cubic-bezier(.4,0,.2,1);
-  position: relative;
-  z-index: 2;
-  scroll-snap-align: start;
+  max-width: 100%;
   overflow-x: hidden;
 }
 .about-section.visible {
@@ -234,7 +277,9 @@ body, html {
 }
 
 .about-photo {
-  flex: 0 0 360px;
+  flex: 0 0 auto;
+  min-width: 300px;
+  max-width: 360px;
   margin-right: 3rem;
   display: flex;
   align-items: center;
@@ -249,6 +294,8 @@ body, html {
 }
 .about-content {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 600px;
 }
 
 /* When root has .show-<page> we treat that page as a full-page slide that pushes over Home */
@@ -294,11 +341,14 @@ body, html {
   position: fixed;
   top: var(--navbar-height);
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: calc(100vh - var(--navbar-height));
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   z-index: var(--overlay-z);
   transform: translateX(0) !important;
+  padding: 3rem 7vw !important;
+  box-sizing: border-box;
 }
 
 /* image styling - removed debug border to keep visuals clean */
@@ -312,19 +362,37 @@ body, html {
   position: fixed;
   top: var(--navbar-height);
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: calc(100vh - var(--navbar-height));
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   z-index: var(--overlay-z);
   transform: translateX(0) !important;
+  padding: 2rem 7vw !important;
+  box-sizing: border-box;
+}
+
+/* Make contact a fixed overlay when shown so it's visible under the navbar */
+.show-contact .contact-section {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--navbar-height));
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: var(--overlay-z);
+  transform: translateX(0) !important;
+  padding: 3rem 7vw !important;
+  box-sizing: border-box;
 }
 
 /* Allow the active section to scroll internally if content exceeds viewport */
 .show-about .about-section,
 .show-work .work-section,
 .show-contact .contact-section {
-  overflow: auto;
-  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* prevent body vertical scroll while a page is shown */
@@ -777,9 +845,11 @@ main, .work-section, .contact-section {
   .home { padding-left: 5vw; margin-top: 72px; }
   .hi-heading { font-size: clamp(2.4rem, 13vw, 6.5rem); }
   .cta-buttons { flex-direction: column; }
-  .about-section { flex-direction: column; padding: 4vw 2vw; }
-  .about-photo { margin-right: 0; margin-bottom: 3rem; }
-  .about-photo img { width: 65vw; height: auto; }
+  .about-section { flex-direction: column; padding: 3rem 4vw; align-items: center; }
+  .show-about .about-section { padding: 2.5rem 4vw !important; }
+  .about-photo { margin-right: 0; margin-bottom: 2rem; min-width: 200px; max-width: 280px; }
+  .about-photo img { width: 100%; height: auto; }
+  .about-content { max-width: 100%; }
   .about-content h1 { font-size: 2.7rem; }
   .nav-links { gap: 1rem; }
   .nav-links .nav-link { font-size: 0.9rem; }
@@ -792,10 +862,26 @@ main, .work-section, .contact-section {
   .hi-heading { font-size: clamp(1.2rem, 19vw, 3.2rem); }
   .subtitle { font-size: 1rem; }
   .cta-buttons { flex-direction: column; }
-  .about-section { padding: 2vw; }
+  .about-section { padding: 2rem 3vw; }
+  .show-about .about-section { padding: 1.5rem 3vw !important; }
+  .about-photo { min-width: 150px; max-width: 200px; margin-bottom: 1.5rem; }
+  .about-content { max-width: 100%; }
   .bio p { font-size: 0.95rem; }
   .timeline-item { gap: 1rem; }
   .contact-methods { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* Medium screens - tablets in landscape */
+@media (min-width: 521px) and (max-width: 899px) {
+  .about-section { padding: 3rem 5vw; }
+  .show-about .about-section { padding: 2rem 5vw !important; }
+  .about-photo { min-width: 220px; max-width: 300px; }
+}
+
+/* Large screens - ensure content doesn't stretch too much */
+@media (min-width: 1200px) {
+  .about-section { padding: 6rem 5vw; }
+  .show-about .about-section { padding: 3rem 5vw !important; }
 }
 

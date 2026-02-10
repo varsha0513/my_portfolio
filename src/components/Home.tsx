@@ -76,8 +76,20 @@ const Home: React.FC = () => {
 
   return (
     <main className="home" id="home" role="main" aria-label="Home">
-      <div style={{ textAlign: 'center' }}>
+      <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(1rem, 4vw, 2rem)' }}>
         <h1 style={{ fontSize: 'clamp(3rem, 8vw, 8rem)', margin: 0, lineHeight: 1 }}>Hi, I am Varsha</h1>
+        
+        {/* Profile Photo Section */}
+        <div className="profile-photo-container">
+          <img 
+            src="src/assets/IMG_20240317_191015_134.jpg" 
+            alt="Varsha's profile photo" 
+            className="profile-photo"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none';
+            }}
+          />
+        </div>
       </div>
 
       {/* Visible fallback: clicking this reveals the Description page. Useful for testing. */}

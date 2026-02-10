@@ -74,7 +74,7 @@ const About: React.FC = () => {
 
   return (
     <section ref={sectionRef} className={`about-section`} id="about" aria-label="Description">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem', width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2.5rem', width: '100%', maxWidth: '1200px', margin: '0 auto' }}>
         <div className="about-photo" aria-hidden={false}>
           <img src={profilePic} alt="Varsha portrait" />
         </div>
@@ -85,13 +85,10 @@ const About: React.FC = () => {
           <div className="bio">
             <h2>About Me</h2>
             <p>
-              I'm deeply interested in cognition, technology, and education. I'm curious about human behaviors like language, human-centered design, and effective special education methods. My passion for these diverse yet interconnected fields led me to pursue User Experience.
+              Motivated and detail-oriented B.Tech student specializing in Artificial Intelligence and Data Science, with a passion for solving real-world problems through intelligent systems and data-driven insights. I aim to build innovative solutions using machine learning, deep learning, and data analytics while continuously enhancing my technical and analytical skills.
             </p>
             <p>
-              As a teacher, I often had to make and adjust learning programs for students with special needs — in other words, I designed their first experiences in education. That experience made me curious about how focusing on the user can greatly improve any product or experience.
-            </p>
-            <p>
-              I started in UX with a part-time fundamentals course. Entranced by its creative aspects, I committed to full-time study in Human-Computer Interaction. Years later, I'm still designing impactful work.
+              My goal is to contribute meaningfully to dynamic organizations by combining the power of AI and data science to drive impactful decision-making and automation.
             </p>
           </div>
 
